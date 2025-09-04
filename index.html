@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Namesday Roza!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Press Start 2P', cursive;
+            overflow-x: hidden;
+            background-color: #f0f8ff; /* Alice Blue - a soft, celebratory color */
+        }
+        
+        .pixel-text {
+            color: #ff69b4; /* Hot Pink */
+            text-shadow: 
+                3px 3px 0 #fff,
+                -3px -3px 0 #fff,
+                3px -3px 0 #fff,
+                -3px 3px 0 #fff,
+                3px 0px 0 #fff,
+                -3px 0px 0 #fff,
+                0px 3px 0 #fff,
+                0px -3px 0 #fff,
+                6px 6px 0px rgba(0,0,0,0.2);
+        }
+
+        /* The main container for the pixel art character */
+        #pixel-art-container {
+            width: 300px; /* Base size for the character */
+            height: 400px;
+            position: relative;
+            transform: scale(1.2); /* Make her a bit bigger */
+        }
+        
+        .pixel {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+        }
+
+        /* Arm Containers & Animation */
+        #left-arm, #right-arm {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        #left-arm {
+            transform-origin: 75px 145px; /* Pivot around left shoulder */
+            animation: celebrate-left 1.5s infinite ease-in-out;
+        }
+
+        #right-arm {
+            transform-origin: 195px 145px; /* Pivot around right shoulder */
+            animation: celebrate-right 1.5s infinite ease-in-out;
+        }
+
+        @keyframes celebrate-left {
+            0%, 100% { transform: rotate(20deg); }
+            50% { transform: rotate(-45deg); }
+        }
+
+        @keyframes celebrate-right {
+            0%, 100% { transform: rotate(-20deg); }
+            50% { transform: rotate(45deg); }
+        }
+
+        /* --- Character Colors --- */
+        .skin { background-color: #fdd8c6; }
+        .hair { background-color: #ffef9f; }
+        .hair-dark { background-color: #f9d871; }
+        .eye { background-color: #4169e1; } /* Royal Blue */
+        .mouth { background-color: #e87b8f; }
+        .teeth { background-color: #ffffff; }
+        .dress { background-color: #ffffff; }
+        .dress-lace { background-color: #e6e6fa; } /* Lavender */
+        .dress-accent { background-color: #ffb6c1; } /* Light Pink to match flowers */
+        .flower-pink { background-color: #ffb6c1; } /* Light Pink */
+        .flower-rose { background-color: #ff69b4; }
+        .flower-leaf { background-color: #90ee90; } /* Light Green */
+
+        /* --- Animation --- */
+        .dance {
+            animation: dance 2s infinite ease-in-out;
+        }
+
+        @keyframes dance {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1.2);
+            }
+            25% {
+                transform: translateY(-10px) rotate(-8deg) scale(1.2);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg) scale(1.2);
+            }
+            75% {
+                transform: translateY(-10px) rotate(8deg) scale(1.2);
+            }
+        }
+
+        /* --- Confetti --- */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 100;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 16px;
+            background: #f00;
+            top: -20px;
+            opacity: 0.8;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Sparkles --- */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: #ffd700; /* Gold */
+            border-radius: 50%;
+            animation: blink 2s infinite;
+            box-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(0.5); }
+        }
+    </style>
+</head>
+<body class="bg-[#f0f8ff] text-center">
+
+    <div class="confetti-container" id="confetti-container"></div>
+    
+    <div class="min-h-screen w-full flex flex-col items-center justify-center p-4">
+        <h1 class="pixel-text text-4xl md:text-6xl mb-8">Roza</h1>
+
+        <!-- The Pixel Art Character is drawn here -->
+        <div id="pixel-art-container" class="dance mb-4">
+            <!-- This container will be populated by JavaScript, including animated arms -->
+        </div>
+
+        <div class="w-full max-w-[300px] mx-auto">
+            <div class="space-y-2">
+                <p class="pixel-text text-xl md:text-3xl leading-relaxed">Χρόνια Πολλά!</p>
+                <p class="pixel-text text-lg md:text-2xl leading-relaxed">Happy Namesday!</p>
+                
+                <!-- Heartfelt message from Daddy -->
+                <div class="pt-4">
+                     <p class="pixel-text text-sm md:text-base leading-loose">
+                        Προς τη Ρόζα, την όμορφη μεγάλη μας κόρη.<br><br>
+                        Χρόνια Πολλά για την ονομαστική σου εορτή! Σου στέλνουμε την αγάπη και τις ευχές μας αυτή την ξεχωριστή μέρα, ελπίζουμε να πέρασες καλά στο πάρκο με την Αναστασία σήμερα και να απολαύσεις ένα νόστιμο γεύμα για να το γιορτάσεις.<br><br>
+                        Σου στέλνουμε όλη μας την αγάπη, τα φιλιά και τις αγκαλιές μας, από τη μαμά και τον μπαμπά xxx
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // --- PIXEL ART CHARACTER DRAWING LOGIC ---
+        const mainContainer = document.getElementById('pixel-art-container');
+
+        // Create containers for arms to give them independent animation
+        const leftArmContainer = document.createElement('div');
+        leftArmContainer.id = 'left-arm';
+        mainContainer.appendChild(leftArmContainer);
+
+        const rightArmContainer = document.createElement('div');
+        rightArmContainer.id = 'right-arm';
+        mainContainer.appendChild(rightArmContainer);
+
+        // Art for the character's body and head
+        const bodyArt = [
+            // Example of one line: ' y, x_start, x_end, class '
+            // This format makes it easier to draw lines of pixels.
+            // y, x_start, count, class
+            
+            // Flower Crown
+            [0, 8, 14, 'flower-leaf'],
+            [1, 7, 1, 'flower-leaf'], [1, 9, 2, 'flower-pink'], [1, 12, 2, 'flower-rose'], [1, 15, 2, 'flower-leaf'], [1, 19, 1, 'flower-pink'],
+            [2, 5, 2, 'flower-leaf'], [2, 8, 1, 'flower-rose'], [2, 10, 2, 'flower-pink'], [2, 13, 1, 'flower-leaf'], [2, 16, 2, 'flower-rose'], [2, 20, 1, 'flower-leaf'],
+            
+            // Hair
+            [3, 4, 18, 'hair-dark'],
+            [4, 3, 20, 'hair'],
+            [5, 3, 20, 'hair-dark'],
+            [6, 3, 6, 'hair'], [6, 17, 6, 'hair'],
+            [7, 2, 6, 'hair-dark'], [7, 18, 6, 'hair-dark'],
+            [8, 2, 5, 'hair'], [8, 19, 5, 'hair'],
+            [9, 2, 4, 'hair-dark'], [9, 20, 4, 'hair-dark'],
+            [10, 2, 3, 'hair'], [10, 21, 3, 'hair'],
+            [11, 2, 2, 'hair-dark'], [11, 22, 2, 'hair-dark'],
+            
+            // Face
+            [6, 9, 8, 'skin'],
+            [7, 8, 10, 'skin'],
+            [8, 7, 12, 'skin'],
+            [9, 6, 14, 'skin'],
+            [10, 6, 14, 'skin'],
+            [11, 7, 12, 'skin'],
+            [12, 8, 10, 'skin'],
+
+            // Eyes (changed to be happily closed)
+            [8, 10, 2, 'mouth'], [8, 14, 2, 'mouth'],
+            
+            // New, more obvious, bigger smile!
+            [10, 10, 6, 'mouth'],
+            [11, 10, 6, 'teeth'],
+            [12, 11, 4, 'mouth'],
+            
+            // Neck
+            [13, 12, 2, 'skin'],
+            
+            // Dress
+            [14, 7, 12, 'dress'],
+            [15, 6, 14, 'dress'],
+            [16, 5, 16, 'dress'],
+            [17, 5, 16, 'dress'],
+            // Beautiful sash for her dress
+            [18, 4, 18, 'dress-accent'],
+            [19, 4, 18, 'dress'],
+            [20, 4, 18, 'dress'],
+            [21, 5, 16, 'dress'],
+            [22, 5, 16, 'dress'],
+            [23, 6, 14, 'dress'],
+            [24, 6, 14, 'dress'],
+            [25, 6, 14, 'dress'],
+            
+            // Lace detail with pink accents
+            [26, 6, 2, 'dress-lace'], [26, 9, 2, 'dress-accent'], [26, 12, 2, 'dress-lace'], [26, 15, 2, 'dress-accent'], [26, 18, 2, 'dress-lace'],
+            [27, 7, 1, 'dress-lace'], [27, 10, 1, 'dress-accent'], [27, 13, 1, 'dress-lace'], [27, 16, 1, 'dress-accent'], [27, 19, 1, 'dress-lace'],
+        ];
+
+        // Art for the celebrating arms
+        const leftArmArt = [
+            [15, 4, 2, 'skin'],
+            [16, 3, 2, 'skin'],
+            [17, 2, 2, 'skin'],
+            [18, 2, 2, 'skin'],
+        ];
+
+        const rightArmArt = [
+            [15, 20, 2, 'skin'],
+            [16, 21, 2, 'skin'],
+            [17, 22, 2, 'skin'],
+            [18, 22, 2, 'skin'],
+        ];
+
+        // Art for the sparkles
+        const sparkleArt = [
+            // [y, x] coordinates relative to the character grid
+            [2, 2], [5, 25], [15, 2], [20, 24], [28, 5], [28, 20], [10, 2]
+        ];
+
+        // Helper function to draw pixel art data into a target container
+        function drawArt(targetContainer, artData) {
+            artData.forEach(([y, xStart, count, className]) => {
+                for (let x = xStart; x < xStart + count; x++) {
+                    const pixel = document.createElement('div');
+                    pixel.className = `pixel ${className}`;
+                    pixel.style.top = `${y * 10}px`;
+                    pixel.style.left = `${x * 10}px`;
+                    targetContainer.appendChild(pixel);
+                }
+            });
+        }
+
+        // Helper function for sparkles
+        function drawSparkles(targetContainer, artData) {
+            artData.forEach(([y, x]) => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.top = `${y * 10}px`;
+                sparkle.style.left = `${x * 10}px`;
+                sparkle.style.animationDelay = `${Math.random() * 2}s`; // Random delay
+                targetContainer.appendChild(sparkle);
+            });
+        }
+
+        // Draw all the parts into their respective containers
+        drawArt(mainContainer, bodyArt);
+        drawArt(leftArmContainer, leftArmArt);
+        drawArt(rightArmContainer, rightArmArt);
+        drawSparkles(mainContainer, sparkleArt);
+        
+        // --- CONFETTI LOGIC ---
+        const confettiContainer = document.getElementById('confetti-container');
+        const confettiCount = 100;
+        const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800'];
+
+        for (let i = 0; i < confettiCount; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = `${Math.random() * 100}vw`;
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = `${Math.random() * 5}s`;
+            confetti.style.animationDuration = `${3 + Math.random() * 2}s`;
+            confettiContainer.appendChild(confetti);
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
